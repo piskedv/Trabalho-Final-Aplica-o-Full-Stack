@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de Filmes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>🎬 Catálogo de Filmes</h1></header>
+  <main>
+    <div id="mensagem" class="mensagem oculto"></div>
+
+    <section class="card">
+      <h2 id="tituloForm">Cadastrar filme</h2>
+      <form id="formFilme">
+        <label>Título <input id="titulo" required></label>
+        <label>Ano de lançamento <input id="ano" type="number" min="1888" required></label>
+        <label>Duração (min) <input id="duracao" type="number" min="1" required></label>
+        <label>Classificação
+          <select id="classificacao">
+            <option>Livre</option><option>10 anos</option><option>12 anos</option>
+            <option>14 anos</option><option>16 anos</option><option>18 anos</option>
+          </select>
+        </label>
+        <label>Gênero <select id="generoId" required></select></label>
+        <label>Produtora <select id="produtoraId" required></select></label>
+        <div class="acoes">
+          <button type="submit" id="btnSalvar">Cadastrar</button>
+          <button type="button" id="btnCancelar" class="secundario oculto">Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Buscar filmes</h2>
+      <div class="linha">
+        <select id="filtroGenero"></select>
+        <button id="btnGenero">Filmes do gênero</button>
+        <input id="filtroTitulo" placeholder="Parte do título">
+        <button id="btnTitulo">Buscar por título</button>
+        <button id="btnTodos" class="secundario">Listar todos</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Filmes</h2>
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Título</th><th>Ano</th><th>Duração</th><th>Class.</th>
+                <th>Gênero</th><th>Produtora</th><th>Nota média</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Avaliações</h2>
+      <form id="formAvaliacao">
+        <label>Filme <select id="avFilme" required></select></label>
+        <label>Usuário <select id="avUsuario" required></select></label>
+        <label>Nota (0 a 10) <input id="avNota" type="number" min="0" max="10" step="0.1" required></label>
+        <label>Crítica <input id="avCritica" placeholder="Opcional"></label>
+        <div class="acoes"><button type="submit">Avaliar</button></div>
+      </form>
+      <div class="linha" style="margin:16px 0 8px">
+        <select id="verAvFilme"></select>
+        <button id="btnVerAv">Ver avaliações do filme</button>
+      </div>
+      <div class="tabela-wrap">
+        <table>
+          <thead><tr><th>Filme</th><th>Usuário</th><th>Nota</th><th>Crítica</th></tr></thead>
+          <tbody id="listaAv"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

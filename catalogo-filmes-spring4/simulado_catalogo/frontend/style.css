@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #eef1f6; color: #222; }
+header { background: #2c3e75; color: #fff; padding: 18px 30px; }
+header h1 { margin: 0; font-size: 1.6rem; }
+main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+.card { background: #fff; border: 1px solid #d5dbe8; border-radius: 10px; padding: 20px; margin-bottom: 20px;
+        box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+.card h2 { margin-top: 0; color: #2c3e75; }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+label { display: flex; flex-direction: column; font-weight: 600; font-size: .9rem; gap: 4px; }
+input, select { padding: 9px; border: 1px solid #b8c1d6; border-radius: 6px; font-size: 1rem; transition: border-color .2s, box-shadow .2s; }
+input:focus, select:focus { outline: none; border-color: #4a6fd8; box-shadow: 0 0 0 3px rgba(74,111,216,.2); }
+fieldset { grid-column: 1 / -1; border: 1px solid #b8c1d6; border-radius: 6px; }
+fieldset label { display: inline-flex; flex-direction: row; align-items: center; font-weight: 400; margin-right: 16px; }
+.acoes { grid-column: 1 / -1; display: flex; gap: 10px; }
+.linha { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button { padding: 9px 16px; border: none; border-radius: 6px; background: #4a6fd8; color: #fff; font-size: .95rem;
+         cursor: pointer; transition: background .2s, transform .1s; }
+button:hover { background: #2f52b8; transform: translateY(-1px); }
+button.secundario { background: #7a8499; } button.secundario:hover { background: #5c6578; }
+button.perigo { background: #d9534f; } button.perigo:hover { background: #b52b27; }
+.tabela-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e3e7f0; }
+th { background: #2c3e75; color: #fff; }
+tbody tr { transition: background .15s; }
+tbody tr:hover { background: #e6edff; }
+td button { padding: 5px 10px; font-size: .85rem; margin-right: 4px; }
+.mensagem { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-weight: 600; border: 1px solid; }
+.mensagem.sucesso { background: #e3f6e8; color: #1c6b34; border-color: #8fd3a3; }
+.mensagem.erro { background: #fde8e8; color: #9b1c1c; border-color: #f1a5a5; }
+.oculto { display: none; }
