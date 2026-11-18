@@ -102,8 +102,8 @@ $("formFilme").onsubmit = async ev => {
     anoLancamento: Number($("ano").value),
     duracao: Number($("duracao").value),
     classificacao: $("classificacao").value,
-    generoId: Number($("generoId").value) || null,
-    produtoraId: Number($("produtoraId").value) || null
+    genero: { id: Number($("generoId").value) },
+    produtora: { id: Number($("produtoraId").value) }
   };
   try {
     await chamar(editandoId ? "/filmes/" + editandoId : "/filmes", {
@@ -173,8 +173,8 @@ $("formAvaliacao").onsubmit = async ev => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        filmeId: Number($("avFilme").value) || null,
-        usuarioId: Number($("avUsuario").value) || null,
+        filme: { id: Number($("avFilme").value) },
+        usuario: { id: Number($("avUsuario").value) },
         nota: Number($("avNota").value),
         critica: $("avCritica").value
       })

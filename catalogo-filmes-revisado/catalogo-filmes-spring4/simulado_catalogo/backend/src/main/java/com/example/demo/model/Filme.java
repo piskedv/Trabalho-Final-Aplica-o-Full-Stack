@@ -23,13 +23,11 @@ public class Filme {
     @Column(name = "classificacao")
     private String classificacao;
 
-    // Muitos filmes para um gênero
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_genero")
     private Genero genero;
 
-    // Muitos filmes para uma produtora
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_produtora")
     private Produtora produtora;
 

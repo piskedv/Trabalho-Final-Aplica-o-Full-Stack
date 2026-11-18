@@ -17,13 +17,11 @@ public class Avaliacao {
     @Column(name = "nota_avaliacao")
     private Double nota;
 
-    // Muitas avaliações para um filme
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_filme", nullable = false)
     private Filme filme;
 
-    // Muitas avaliações para um usuário
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_usuario", nullable = false)
     private Usuario usuario;
 
