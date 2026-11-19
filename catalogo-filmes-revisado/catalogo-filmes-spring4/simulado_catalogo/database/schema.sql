@@ -86,3 +86,6 @@ INNER JOIN genero G ON F.Id_Genero = G.Id_Genero
 INNER JOIN produtora P ON F.Id_Produtora = P.Id_Produtora
 LEFT JOIN avaliacao A ON F.Id_Filme = A.Id_Filme
 LEFT JOIN usuario U ON A.Id_Usuario = U.Id_Usuario;
+
+
+SELECT * FROM Catalogo_de_Filmes;
