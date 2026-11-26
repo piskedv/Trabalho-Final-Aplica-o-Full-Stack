@@ -22,7 +22,7 @@ public class Avaliacao {
     private Filme filme;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_usuario", nullable = false)
+    @JoinColumn(name = "id_usuario", nullable = true)
     private Usuario usuario;
 
     public Integer getId() { return id; }
@@ -36,3 +36,6 @@ public class Avaliacao {
     public void setFilme(Filme filme) { this.filme = filme; }
     public void setUsuario(Usuario usuario) { this.usuario = usuario; }
 }
+
+
+//nullable = false significa que o banco de dados exige um usuário associado a cada avaliação.

@@ -26,7 +26,7 @@ public class AvaliacaoController {
         this.usuarioRepository = usuarioRepository;
     }
 
-    // GET /avaliacoes -> lista todas; GET /avaliacoes?filmeId=1 -> filtra por filme.
+    // GET /avaliacoes: lista todas as avaliações ou as de um filme específico.
     @GetMapping("/avaliacoes")
     public ResponseEntity<List<Avaliacao>> listar(@RequestParam(required = false) Integer filmeId) {
         if (filmeId == null) {
@@ -36,32 +36,10 @@ public class AvaliacaoController {
         return ResponseEntity.ok(avaliacaoRepository.buscarPorFilme(filmeId));
     }
 
-    // POST /avaliacoes -> cadastra uma avaliação.
-    // JSON: nota, critica, filme: { id }, usuario: { id }.
-    @PostMapping("/avaliacoes")
+    //POST /filmes: Crítica
+    @PostMapping ("/avaliacoes")
     public ResponseEntity<?> cadastrar(@RequestBody Avaliacao avaliacao) {
-        if (avaliacao.getFilme() == null || avaliacao.getUsuario() == null) {
-            return ResponseEntity.badRequest().body("Informe o filme e o usuário.");
-        }
 
-        var filme = filmeRepository.findById(avaliacao.getFilme().getId()).orElse(null);
-        var usuario = usuarioRepository.findById(avaliacao.getUsuario().getId()).orElse(null);
-
-        if (filme == null) {
-            return ResponseEntity.badRequest().body("Filme não encontrado.");
-        }
-
-        if (usuario == null) {
-            return ResponseEntity.badRequest().body("Usuário não encontrado.");
-        }
-
-        if (avaliacao.getNota() == null || avaliacao.getNota() < 0 || avaliacao.getNota() > 10) {
-            return ResponseEntity.badRequest().body("A nota deve ser de 0 a 10.");
-        }
-
-        avaliacao.setFilme(filme);
-        avaliacao.setUsuario(usuario);
-
-        return ResponseEntity.ok(avaliacaoRepository.save(avaliacao));
+  
     }
 }

@@ -1,8 +1,3 @@
--- =========================================================
---  Catálogo de Filmes
---  Tabelas: Genero, Usuario, Produtora, Filme, Avaliacao
---  (nomes de tabelas em minúsculas para funcionar em Linux, Mac e Windows)
--- =========================================================
 DROP DATABASE IF EXISTS catalogo_filmes;
 CREATE DATABASE catalogo_filmes CHARACTER SET utf8mb4;
 USE catalogo_filmes;
@@ -46,7 +41,7 @@ CREATE TABLE avaliacao (
     FOREIGN KEY (Id_Usuario) REFERENCES usuario(Id_Usuario)
 );
 
--- ---------------------------- Dados ----------------------------
+--Dados
 INSERT INTO genero (Nome_Genero) VALUES
  ('Ficção Científica'),('Drama'),('Comédia'),('Terror'),('Animação');
 
