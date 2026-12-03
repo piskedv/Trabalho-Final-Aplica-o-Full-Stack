@@ -22,10 +22,7 @@ public class FilmeController {
     private final ProdutoraRepository produtoraRepository;
     private final AvaliacaoRepository avaliacaoRepository;
 
-    public FilmeController(FilmeRepository filmeRepository,
-                           GeneroRepository generoRepository,
-                           ProdutoraRepository produtoraRepository,
-                           AvaliacaoRepository avaliacaoRepository) {
+    public FilmeController(FilmeRepository filmeRepository,GeneroRepository generoRepository,ProdutoraRepository produtoraRepository,AvaliacaoRepository avaliacaoRepository) {
         this.filmeRepository = filmeRepository;
         this.generoRepository = generoRepository;
         this.produtoraRepository = produtoraRepository;
