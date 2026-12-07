@@ -77,6 +77,21 @@ public class FilmeController {
         return ResponseEntity.ok(filmeRepository.save(filme));
     }
 
+    @PostMapping("/filmes")
+    public ResponseEntity<?> cadastrar(@RequestBody Filme filme) {
+    if (filme.getGenero() == null || filme.getProdutora() == null) {
+        return ResponseEntity.badRequest().body("Informe o gênero e a produtora.");
+    }
+    var genero = generoRepository.findById(filme.getGenero().getId()).orElse(null);
+    var produtora = produtoraRepository.findById(filme.getProdutora().getId()).orElse(null);
+    if (genero == null || produtora == null) {
+        return ResponseEntity.badRequest().body("Gênero ou produtora não encontrados.");
+    }
+    filme.setGenero(genero);
+    filme.setProdutora(produtora);
+    return ResponseEntity.ok(filmeRepository.save(filme));
+    }
+
     // DELETE /filmes/{id}: apaga o filme e suas avaliações.
     @Transactional
     @DeleteMapping("/filmes/{id}")
