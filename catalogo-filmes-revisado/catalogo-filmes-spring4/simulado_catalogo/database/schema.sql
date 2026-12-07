@@ -71,16 +71,3 @@ INSERT INTO avaliacao (Critica_Avaliacao, Id_Filme, Id_Usuario, Nota_Avaliacao) 
  ('Divertido e colorido.',6,3,7.5),
  ('Esperava mais.',6,4,6.5);
 
--- View do catálogo (une todas as tabelas)
-CREATE VIEW Catalogo_de_Filmes AS
-SELECT F.Titulo, F.ano_Lancamento AS Ano, A.Nota_Avaliacao AS Avaliacao, F.Duracao,
-       G.Nome_Genero AS Genero, U.Nome_Usuario AS Usuario, P.Nome_Produtora AS Produtora,
-       F.Classificacao
-FROM filme F
-INNER JOIN genero G ON F.Id_Genero = G.Id_Genero
-INNER JOIN produtora P ON F.Id_Produtora = P.Id_Produtora
-LEFT JOIN avaliacao A ON F.Id_Filme = A.Id_Filme
-LEFT JOIN usuario U ON A.Id_Usuario = U.Id_Usuario;
-
-
-SELECT * FROM Catalogo_de_Filmes;
