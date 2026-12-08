@@ -38,19 +38,35 @@ public class AvaliacaoController {
 
     //POST /filmes: Crítica
     @PostMapping("/avaliacoes")
+   
     public ResponseEntity<?> cadastrar(@RequestBody Avaliacao avaliacao) {
-    if (avaliacao.getFilme() == null || avaliacao.getUsuario() == null) {
-        return ResponseEntity.badRequest().body("Informe o filme e o usuário.");
+
+    if (avaliacao.getFilme() == null) {
+        return ResponseEntity.badRequest().body("Informe o filme.");
     }
+
     var filme = filmeRepository.findById(avaliacao.getFilme().getId()).orElse(null);
-    var usuario = usuarioRepository.findById(avaliacao.getUsuario().getId()).orElse(null);
-    if (filme == null || usuario == null) {
-        return ResponseEntity.badRequest().body("Filme ou usuário não encontrado.");
+
+    if (filme == null) {
+        return ResponseEntity.badRequest().body("Filme não encontrado.");
     }
+
     avaliacao.setFilme(filme);
-    avaliacao.setUsuario(usuario);
-    return ResponseEntity.ok(avaliacaoRepository.save(avaliacao));
+
+    // O usuário é opcional
+    if (avaliacao.getUsuario() != null) {
+
+        var usuario = usuarioRepository.findById(avaliacao.getUsuario().getId()).orElse(null);
+
+        if (usuario == null) {
+            return ResponseEntity.badRequest().body("Usuário não encontrado.");
+        }
+
+        avaliacao.setUsuario(usuario);
     }
+
+    return ResponseEntity.ok(avaliacaoRepository.save(avaliacao));
+}
 
   
 }

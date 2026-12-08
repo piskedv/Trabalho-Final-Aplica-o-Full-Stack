@@ -35,7 +35,7 @@ CREATE TABLE avaliacao (
     Id_Avaliacao INT AUTO_INCREMENT PRIMARY KEY,
     Critica_Avaliacao TEXT,
     Id_Filme INT NOT NULL,
-    Id_Usuario INT NOT NULL,
+    Id_Usuario INT NULL,
     Nota_Avaliacao DECIMAL(3,1),
     FOREIGN KEY (Id_Filme) REFERENCES filme(Id_Filme),
     FOREIGN KEY (Id_Usuario) REFERENCES usuario(Id_Usuario)
@@ -43,7 +43,7 @@ CREATE TABLE avaliacao (
 
 --Dados
 INSERT INTO genero (Nome_Genero) VALUES
- ('Ficção Científica'),('Drama'),('Comédia'),('Terror'),('Animação');
+ ('Ficção Científica'),('Drama'),('Comédia'),('Terror'),('Animação'),("Caseiro");
 
 INSERT INTO produtora (Nome_Produtora, Pais_Produtora) VALUES
  ('Warner Bros.','EUA'),('Barunson E&A','Coreia do Sul'),('O2 Filmes','Brasil'),
