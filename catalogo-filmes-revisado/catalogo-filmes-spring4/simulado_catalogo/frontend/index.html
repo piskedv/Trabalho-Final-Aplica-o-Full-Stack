@@ -1,14 +1,104 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catalogo de Filmes</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumière</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+  <div class="pagina">
+    <header class="topo">
+      <a href="index.html" class="logo"><img src="lumiere.jpg" alt="Lumière"></a>
+
+      <div>
+        <form class="busca" role="search">
+          <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="Buscar filmes">
+        </form>
+
+        <!-- Banner de destaque -->
+        <a class="destaque" href="chihiro.html">
+          <div class="fundo" style="background-image: url('chihiro.jpg')"></div>
+          <img class="destaque-poster" src="chihiro.jpg" alt="">
+          <div class="destaque-texto">
+            <h2>A Viagem de Chihiro (2001)</h2>
+            <p>Animação · 2h 05min · Studio Ghibli</p>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <h2 class="titulo-secao">Em alta</h2>
+    <div class="carrossel">
+      <div class="trilho">
+        <a class="card" href="chihiro.html" id="alta-1">
+          <div class="poster"><img src="chihiro.jpg" alt="A Viagem de Chihiro"></div>
+          <p class="card-nome">A Viagem de Chihiro (2001)</p>
+        </a>
+        <a class="card" href="parasita.html" id="alta-2">
+          <div class="poster"><img src="parasita.jpg" alt="Parasita"></div>
+          <p class="card-nome">Parasita (2019)</p>
+        </a>
+        <a class="card" href="a_origem.html" id="alta-3">
+          <div class="poster"><img src="a_origem.jpg" alt="A Origem"></div>
+          <p class="card-nome">A Origem (2010)</p>
+        </a>
+        <a class="card" href="interestelar.html" id="alta-4">
+          <div class="poster"><img src="interestelar.jpg" alt="Interestelar"></div>
+          <p class="card-nome">Interestelar (2014)</p>
+        </a>
+        <a class="card" href="cidade_de_deus.html" id="alta-5">
+          <div class="poster"><img src="cidade_de_deus.jpg" alt="Cidade de Deus"></div>
+          <p class="card-nome">Cidade de Deus (2002)</p>
+        </a>
+        <a class="card" href="barbie.html" id="alta-6">
+          <div class="poster"><img src="barbie.jpg" alt="Barbie"></div>
+          <p class="card-nome">Barbie (2023)</p>
+        </a>
+        <a class="card" href="tropa_de_elite.html" id="alta-7">
+          <div class="poster"><img src="tropa_de_elite.jpg" alt="Tropa de Elite"></div>
+          <p class="card-nome">Tropa de Elite (2007)</p>
+        </a>
+        <a class="card" href="jogos_vorazes.html" id="alta-8">
+          <div class="poster"><img src="jogos_vorazes.jpg" alt="Jogos Vorazes"></div>
+          <p class="card-nome">Jogos Vorazes (2012)</p>
+        </a>
+        <a class="card" href="shrek.html" id="alta-9">
+          <div class="poster"><img src="shrek.jpg" alt="Shrek"></div>
+          <p class="card-nome">Shrek (2001)</p>
+        </a>
+        <a class="card" href="jumanji.html" id="alta-10">
+          <div class="poster"><img src="jumanji.jpg" alt="Jumanji"></div>
+          <p class="card-nome">Jumanji (1995)</p>
+        </a>
+      </div>
+    </div>
+  </div>
+    <script>
+    // Busca: esconde os filmes cujo nome não combina com o que foi digitado
+    const campo = document.querySelector('.busca input');
+    const cards = document.querySelectorAll('.trilho .card');
+
+    function semAcento(texto) {
+      return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    campo.addEventListener('input', () => {
+      const busca = semAcento(campo.value.trim());
+      cards.forEach(card => {
+        const nome = semAcento(card.querySelector('.card-nome').textContent);
+        card.style.display = nome.includes(busca) ? '' : 'none';
+      });
+    });
+
+    // Enter abre o primeiro filme encontrado
+    document.querySelector('.busca').addEventListener('submit', evento => {
+      evento.preventDefault();
+      const primeiro = [...cards].find(card => card.style.display !== 'none');
+      if (primeiro) location.href = primeiro.getAttribute('href');
+    });
+  </script>
 </body>
 </html>
-
-https://www.themoviedb.org/?language=pt-BR
-//sigam esse exemplo de site para fazer a api de filmes, e fazer o front-end.
