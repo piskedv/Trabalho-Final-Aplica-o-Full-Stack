@@ -71,3 +71,5 @@ INSERT INTO avaliacao (Critica_Avaliacao, Id_Filme, Id_Usuario, Nota_Avaliacao) 
  ('Divertido e colorido.',6,3,7.5),
  ('Esperava mais.',6,4,6.5);
 
+
+SELECT * FROM filme;
